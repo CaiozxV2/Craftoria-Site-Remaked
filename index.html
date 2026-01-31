@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Craftoria</title>
+
+<!-- Fonte estilo arcade/Minecraft só para o título -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BASE ===== */
+body {
+    background: radial-gradient(circle at bottom, #1c2f00, #000);
+    color: #e0e0e0;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== FUNDO ===== */
+.bg {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 25% 25%, #7cff0020, transparent),
+        radial-gradient(circle at 75% 75%, #7cff0020, transparent);
+    z-index: -1;
+}
+
+/* ===== HERO ===== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px;
+}
+
+/* ===== TITULOS ===== */
+h1 {
+    font-family: 'Press Start 2P', cursive; /* fonte arcade/Minecraft */
+    color: #7CFF00;
+    text-shadow: 0 0 12px #7CFF00;
+    font-size: 50px;
+}
+
+h2 {
+    font-family: Arial, sans-serif; /* h2 normal */
+    color: #7CFF00;
+    text-shadow: 0 0 12px #7CFF00;
+}
+
+/* ===== TEXTO ===== */
+.hero p {
+    margin-top: 10px;
+    font-size: 18px;
+    color: #ccc;
+}
+
+/* ===== BOTÕES ===== */
+.buttons {
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 14px 28px;
+    background: #7CFF00;
+    color: #000;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #7CFF00;
+}
+
+.yt {
+    background: #ff0000;
+    color: #fff;
+}
+
+.yt:hover {
+    box-shadow: 0 0 20px #ff0000;
+}
+
+/* ===== CARDS ===== */
+.card {
+    background: rgba(15,15,15,0.85);
+    margin: 80px auto;
+    padding: 35px;
+    width: 90%;
+    max-width: 700px;
+    border-radius: 22px;
+    box-shadow: 0 0 30px #000;
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 0.8s;
+}
+
+.card p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #ddd;
+}
+
+.mini {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #999;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    margin: 60px 0 30px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<section class="hero">
+    <h1>CRAFTORIA</h1>
+    <p>Um mundo, infinitas histórias.</p>
+
+    <div class="buttons">
+        <a href="#sobre" class="btn">🌍 SOBRE</a>
+        <a href="#serie" class="btn">🎥 SÉRIE</a>
+        <a href="https://www.youtube.com/@Czx_J" target="_blank" class="btn yt">
+            ▶ YOUTUBE
+        </a>
+    </div>
+</section>
+
+<section class="card" id="sobre">
+    <h2>🌍 O que é a Craftoria?</h2>
+    <p>
+        Craftoria é um mundo de Minecraft criado para contar histórias,
+        evoluir em episódios e viver aventuras épicas.
+        Um servidor fechado, feito apenas para criadores de conteúdo.
+    </p>
+</section>
+
+<section class="card" id="serie">
+    <h2>🎥 A Série</h2>
+    <p>
+        A série acompanha o progresso do mundo, desafios,
+        construções e acontecimentos marcantes.
+    </p>
+    <a href="https://www.youtube.com/@Czx_J" target="_blank" class="btn yt">
+        Assistir no YouTube
+    </a>
+</section>
+
+<section class="card">
+    <h2>🧱 O Servidor</h2>
+    <p>🔒 Servidor privado</p>
+    <p>👥 Apenas youtubers</p>
+    <p>🎮 Minecraft Java Edition</p>
+</section>
+
+<footer>
+    © 2026 Craftoria
+</footer>
+
+<script>
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        const screen = window.innerHeight;
+
+        if (top < screen - 100) {
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
